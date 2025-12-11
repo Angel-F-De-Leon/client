@@ -1,0 +1,103 @@
+<div class="formulario-agregar-carrito">
+        <h3>Agregar Ítem al Carrito</h3>
+        
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; align-items: end;">
+            
+                
+                <mat-form-field appearance="outline">
+                    <mat-label>ID de Cartelera (fk_id_cartelera)</mat-label>
+                    <input matInput type="number" [(ngModel)]="nuevoItem.fk_id_cartelera" placeholder="ID Cartelera" required>
+                </mat-form-field>
+                
+                <mat-form-field appearance="outline">
+                    <mat-label>Cantidad</mat-label>
+                    <input matInput type="number" [(ngModel)]="nuevoItem.cantidad" placeholder="Cantidad" required>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline">
+                    <mat-label>ID Cliente (fk_id_usuario)</mat-label>
+                    <input matInput type="number" [(ngModel)]="nuevoItem.fk_id_usuario" placeholder="ID Cliente" required>
+                </mat-form-field>
+            
+        </div>
+        
+        <button 
+            mat-raised-button 
+            color="primary" 
+            style="margin-top: 15px;"
+            (click)="agregarItemAlCarrito()"
+            [disabled]="!nuevoItem.fk_id_cartelera || nuevoItem.cantidad <= 0 || !nuevoItem.fk_id_usuario"> 
+            Añadir al Carrito
+        </button>
+    </div>
+<button mat-raised-button color="primary" (click)="alternarVisibilidad()">
+  {{ mostrarInformacion ? 'Ocultar Elementos' : 'Mostrar Carrito' }}
+</button>
+
+<hr>
+
+<div *ngIf="mostrarInformacion">
+  
+    <div *ngIf="carrito$ | async as lista" class="contenedor-carrito-items">
+    
+        <mat-card *ngFor="let item of lista" class="example-card" appearance="outlined">
+      
+      <mat-card-header>
+                <mat-card-title>{{ item.pelicula }}</mat-card-title>
+                <mat-card-subtitle>ID del Carrito: {{ item.id_pelicula }}</mat-card-subtitle>
+      </mat-card-header>
+      
+      <mat-card-content>
+        <p>Cliente: {{ item.nombreCliente }}</p>
+        <p>Precio Unitario: ${{ item.precio }}</p>
+        <p>Cantidad: {{ item.cantidad }}</p>
+        <p>Subtotal: ${{ item.precio * item.cantidad }}</p>
+      </mat-card-content>
+      
+      <mat-card-actions>
+    <button 
+        mat-button 
+        color="warn" 
+        (click)="eliminarItem(item.id_pelicula)"> Eliminar
+    </button>
+</mat-card-actions>
+    </mat-card>
+
+  </div>
+
+  <div *ngIf="!(carrito$ | async)?.length">
+    <p>Cargando elementos del carrito...</p>
+  </div>
+
+    </div>
+    <footer>
+    <div class="footer-container">
+        <div class="footer-section">
+            <h4>Acerca de Cine App</h4>
+            <p>Tu mejor fuente para ver y reservar las últimas películas en cartelera. ¡Vive la experiencia del cine!</p>
+        </div>
+
+        <div class="footer-section links">
+            <h4>Enlaces Rápidos</h4>
+            <ul>
+                <li><a routerLink="/peliculas">Ver Películas</a></li>
+                <li><a routerLink="/usuario">Mi Cuenta</a></li>
+                <li><a routerLink="/contacto">Contacto</a></li>
+                <li><a routerLink="/privacidad">Política de Privacidad</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-section social">
+            <h4>Síguenos</h4>
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-facebook-f"></i> Facebook</a>
+                <a href="#"><i class="fab fa-twitter"></i> Twitter</a>
+                <a href="#"><i class="fab fa-instagram"></i> Instagram</a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="footer-bottom">
+        <p>&copy; 2025 Cine App. Todos los derechos reservados.</p>
+    </div>
+</footer>
